@@ -1,1 +1,5 @@
-Richieste dall'app: 0
+Richieste dall'app: 1
+== Despar, conad , sigma , Eurospin https://www.doveconviene.it/napoli/volantino/despar-conad-sigma-eurospin
+  volantini trovati: 0 
+  nessun volantino salvato per Despar, conad , sigma , Eurospin - non cambia nulla
+Richieste eliminate dalla coda: 1
