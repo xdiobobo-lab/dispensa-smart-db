@@ -3,6 +3,15 @@
 Tutte le modifiche importanti a **Dispensa Smart** sono annotate qui.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il numero di versione, mostrato in basso nelle Impostazioni (⚙️), segue il [versionamento semantico](https://semver.org/lang/it/).
 
+## [2.15.1] – 2026-12-05
+
+### Corretto
+- **Scansione del codice a barre più affidabile**: la fotocamera ora usa una risoluzione più alta, messa a fuoco continua e un'area di lettura più larga, adatta ai codici a barre.
+
+### Aggiunto
+- Pulsante «📸 Scatta foto» nella scansione: fotografi il codice con la fotocamera del telefono e l'app lo legge (utile se la scansione dal vivo non riesce). Dove il telefono lo permette, compare anche il pulsante 🔦 per la torcia.
+- Se la fotocamera non si apre, il messaggio dice ora il motivo (permesso negato, lettore non caricato…).
+
 ## [2.15.0] – 2026-11-26
 
 ### Aggiunto
