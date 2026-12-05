@@ -77,5 +77,12 @@ T('numero scritto a mano: funziona come la scansione',await p.evaluate(()=>!docu
 // la libreria vera si carica
 await p.evaluate(()=>{delete window.Html5Qrcode;window.__lp=bcLib()});await p.waitForTimeout(1500);
 T('la libreria di lettura (html5-qrcode) si carica e funziona',await p.evaluate(()=>typeof Html5Qrcode==="function"&&typeof Html5Qrcode.getCameras==="function"&&Html5QrcodeSupportedFormats.EAN_13!==undefined));
+await p.evaluate(()=>{S.tab="add";render();bcLookup("4006381333931")});await p.waitForTimeout(300);
+T('dopo la scansione compare il banner con Annulla',await p.evaluate(()=>/Letto: Penne/.test(document.getElementById('bcb').innerText)&&$("bcb").style.display!=="none"));
+await p.click('text=↩ Annulla');
+T('Annulla svuota il modulo e nasconde il banner',await p.evaluate(()=>$("n").value===""&&$("q").value===""&&$("bcb").style.display==="none"&&!S.bcCur));
+await p.evaluate(()=>{window.Html5Qrcode=class{start(){return Promise.resolve()}stop(){return Promise.resolve()}clear(){}};bcStart()});await p.waitForTimeout(200);
+await p.evaluate(()=>history.back());await p.waitForTimeout(300);
+T('tasto indietro del telefono chiude la fotocamera',await p.evaluate(()=>!document.getElementById('bco')));
 T('crediti Open Food Facts nelle impostazioni',await p.evaluate(()=>{S.thp=true;render();return /Open Food Facts/.test(document.body.innerText)}));
 T('nessun errore JS',E.length===0);if(E.length)console.log(E);console.log(ok+' ok, '+ko+' ko');await b.close();srv.close()})();

@@ -221,7 +221,10 @@ function addName(el){const v=el.value,T=addT();if(v.trim().length<3)return;if(!T
 function recentHtml(){const l=(S.recent||[]).map(id=>S.items.find(i=>i.id===id)).filter(Boolean);if(!l.length)return"";
  return `<div class="card"><b>✅ Appena aggiunti</b>${l.map(i=>`<div class="row" style="margin-top:8px"><span>${emo(i.name,i.cat)} <b>${esc(i.name)}</b> <span class="mu">${fmt(Math.round(i.q*100)/100,i.u)}${i.exp?" · scade "+dl2(i.exp):" · senza scadenza"}</span></span><button class="x" onclick="del('${i.id}')" aria-label="Elimina">✕</button></div>`).join("")}</div>`}
 const dl2=e=>{const p=String(e).split("-");return p.length===3?p[2]+"/"+p[1]:e};
-function vAdd(){return bcCard()+rcpHtml()+vAdd0()+recentHtml()}
+const bcBan=()=>{const b=S.bcB;return b?`<b>${b.ok?"📷 Letto: "+esc(b.n):"🔎 Codice "+esc(b.code)+" non trovato"}</b><div class="mu">${b.ok?"Controlla i dati, scegli la scadenza e tocca Aggiungi.":"Inseriscilo a mano: la prossima volta lo riconosco."}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn g" onclick="bcUndo()">↩ Annulla</button><button class="btn g" onclick="bcStart()">📷 Scansiona di nuovo</button></div>`:""};
+function bcUndo(){S.bcB=null;S.bcCur=null;S.addT={};["n","q"].forEach(k=>{const x=$(k);if(x)x.value=""});const u=$("u");if(u)u.value="pz";qChips();const eh=$("eh");if(eh)eh.textContent="";const e=$("e");if(e)e.value=addDays(7);bcBanner();toast("Scansione annullata")}
+function bcBanner(){const c=$("bcb");if(!c)return;c.innerHTML=bcBan();c.style.display=S.bcB?"":"none"}
+function vAdd(){return `<div class="card" id="bcb" style="border:2px solid #4ade80;${S.bcB?"":"display:none"}">${bcBan()}</div>`+bcCard()+rcpHtml()+vAdd0()+recentHtml()}
 const bcCard=()=>`<div class="card"><button class="btn" style="width:100%;font-size:18px;padding:14px" onclick="bcStart()">📷 Scansiona il codice a barre</button><div class="mu" style="margin-top:8px">Inquadra il codice sulla confezione: compilo nome, categoria e quantità, tu scegli solo la scadenza.</div></div>`;
 function vAdd0(){const hist=(L("pnames")||[]),names=[...new Set([...hist,...S.items.map(i=>i.name),...COMUNI])].slice(0,400);
  return `<div class="card"><h2 style="margin-top:0;font-size:18px">✍️ Oppure inserisci a mano</h2><div class="f">
@@ -237,20 +240,20 @@ function add(next){const n=$("n").value.trim(),q=parseFloat($("q").value),u=$("u
  (S.recent=S.recent||[]).unshift(it.id);S.recent=S.recent.slice(0,6);
  const h=(L("pnames")||[]).filter(x=>nm(x)!==nm(n));h.unshift(n);W("pnames",h.slice(0,60));
  if(S.bcCur){const m=L("bc")||{};m[S.bcCur]={n,c:it.cat,q,u};W("bc",m);S.bcCur=null}
- S.addT={};save();toast("Aggiunto: "+esc(n)+" → "+(LOCS.find(l=>l[0]===locOf(it))||LOCS[0])[1]);render();
+ S.addT={};S.bcB=null;save();toast("Aggiunto: "+esc(n)+" → "+(LOCS.find(l=>l[0]===locOf(it))||LOCS[0])[1]);render();
  if(next)bcStart();else setTimeout(()=>{const x=$("n");if(x)x.focus()},50)}
 /* ---------- codice a barre ---------- */
 function eanOk(c){c=String(c||"");if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;const d=c.split("").map(Number),k=d.pop();let s=0;d.reverse().forEach((x,i)=>s+=x*(i%2?1:3));return (10-s%10)%10===k}
 let bcLibP=null;
 function bcLib(){if(window.Html5Qrcode)return Promise.resolve();return bcLibP||(bcLibP=new Promise((ok,ko)=>{const s=document.createElement("script");s.src="html5-qrcode.min.js?v="+APP_VER;s.onload=()=>window.Html5Qrcode?ok():ko(new Error("lib"));s.onerror=()=>{bcLibP=null;ko(new Error("lib"))};document.head.appendChild(s)}))}
 function bcMsg(t){const m=$("bcm");if(m)m.textContent=t}
-async function bcStart(){if($("bco"))return;S.tab="add";S.thp=false;render();
+async function bcStart(){if($("bco"))return;S.bcB=null;S.tab="add";S.thp=false;render();
  const o=document.createElement("div");o.id="bco";o.setAttribute("role","dialog");o.setAttribute("aria-label","Scansione codice a barre");o.style.cssText="position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column";
- o.innerHTML=`<div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff"><b>📷 Inquadra il codice a barre</b><button class="btn g" onclick="bcStop()">✕ Chiudi</button></div><div id="bcr" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:#fff"></div><div style="padding:12px 16px 16px;background:var(--card);color:var(--tx)"><div class="mu" id="bcm">Avvicina il telefono al codice, con buona luce.</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn g" onclick="$('bcf').click()">📸 Scatta foto</button><button class="btn g" id="bct" style="display:none" onclick="bcTorch()">🔦</button><input id="bcf" type="file" accept="image/*" capture="environment" hidden onchange="bcFile(this)"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="bcn" inputmode="numeric" placeholder="Oppure scrivi il numero" style="flex:1;min-width:0"><button class="btn" onclick="bcManual()">Cerca</button></div><div class="mu" style="margin-top:6px;font-size:12px">Dati dei prodotti: Open Food Facts (licenza ODbL)</div></div>`;
- document.body.appendChild(o);
+ o.innerHTML=`<div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff"><b>📷 Inquadra il codice a barre</b><button class="btn g" onclick="bcStop()">✕ Chiudi</button></div><div style="flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center"><div id="bcr" style="width:100%;color:#fff"></div><div style="position:absolute;left:8%;right:8%;top:50%;height:90px;margin-top:-45px;border:2px solid #4ade80;border-radius:10px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.35)"></div></div><div style="padding:12px 16px 16px;background:var(--card);color:var(--tx)"><div class="mu" id="bcm">Avvicina il telefono al codice, con buona luce.</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn g" onclick="$('bcf').click()">📸 Scatta foto</button><button class="btn g" id="bct" style="display:none" onclick="bcTorch()">🔦</button><input id="bcf" type="file" accept="image/*" capture="environment" hidden onchange="bcFile(this)"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="bcn" inputmode="numeric" placeholder="Oppure scrivi il numero" style="flex:1;min-width:0"><button class="btn" onclick="bcManual()">Cerca</button></div><div class="mu" style="margin-top:6px;font-size:12px">Dati dei prodotti: Open Food Facts (licenza ODbL)</div></div>`;
+ document.body.appendChild(o);try{history.pushState({bc:1},"")}catch(e){}window.__bcPop=()=>{if($("bco"))bcStop(1)};window.addEventListener("popstate",window.__bcPop);
  try{await bcLib();if(!$("bco"))return;const F=window.Html5QrcodeSupportedFormats||{};const h=new Html5Qrcode("bcr",{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E].filter(x=>x!==undefined),useBarCodeDetectorIfSupported:true,verbose:false});S.bcH=h;
   const vc={facingMode:"environment",width:{ideal:1920},height:{ideal:1080},advanced:[{focusMode:"continuous"}]};
-  await h.start({facingMode:"environment"},{fps:15,aspectRatio:1.777778,videoConstraints:vc,disableFlip:true,qrbox:(w,hh)=>({width:Math.floor(w*.9),height:Math.floor(Math.min(hh*.5,w*.5))})},c=>bcHit(c),()=>{});
+  await h.start({facingMode:"environment"},{fps:20,videoConstraints:vc,disableFlip:true},c=>bcHit(c),()=>{});
   bcMsg("Tieni il codice ben dritto e fermo, a circa 15 cm, con buona luce.");try{const tr=h.getRunningTrackCameraCapabilities&&h.getRunningTrackCameraCapabilities();if(tr&&tr.torchFeature&&tr.torchFeature().isSupported()){S.bcT=tr.torchFeature();const b=$("bct");if(b)b.style.display=""}}catch(e){}}
  catch(e){const n=String(e&&(e.name||e.message||e)||"");bcMsg((/lib/.test(n)?"Non riesco a caricare il lettore (controlla la connessione). ":/NotAllowed|Permission|denied/i.test(n)?"Permesso alla fotocamera negato: abilitalo nelle impostazioni del browser. ":"Non riesco ad aprire la fotocamera ("+n.slice(0,60)+"). ")+"Puoi scattare una foto del codice o scriverne il numero qui sotto.")}}
 function bcTorch(){try{S.bcTo=!S.bcTo;S.bcT&&S.bcT.apply(S.bcTo)}catch(e){}}
@@ -258,7 +261,7 @@ async function bcFile(el){const f=el.files&&el.files[0];if(!f)return;bcMsg("Legg
  try{await bcLib();const d=document.createElement("div");d.id="bcx";d.style.display="none";document.body.appendChild(d);const h=new Html5Qrcode("bcx",{formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E],useBarCodeDetectorIfSupported:true,verbose:false});
   let c=null;try{c=await h.scanFile(f,false)}catch(e){}d.remove();if(c&&eanOk(c))return bcHit(c);bcMsg("Codice non letto nella foto: avvicinati, mettilo dritto e ben a fuoco, oppure scrivi il numero.")}
  catch(e){bcMsg("Non riesco a leggere la foto. Scrivi il numero del codice.")}el.value=""}
-async function bcStop(){const h=S.bcH;S.bcH=null;try{if(h){await h.stop();h.clear()}}catch(e){}const o=$("bco");if(o)o.remove()}
+async function bcStop(fromPop){try{window.removeEventListener("popstate",window.__bcPop);if(!fromPop&&history.state&&history.state.bc)history.back()}catch(e){}const h=S.bcH;S.bcH=null;try{if(h){await h.stop();h.clear()}}catch(e){}const o=$("bco");if(o)o.remove()}
 function bcHit(code){if(S.bcBusy||!eanOk(code))return;S.bcBusy=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}bcStop().then(()=>bcLookup(code)).finally(()=>{S.bcBusy=false})}
 function bcManual(){const c=($("bcn")||{}).value;const v=String(c||"").replace(/\D/g,"");if(!eanOk(v))return bcMsg("Numero non valido: controlla le cifre sotto il codice a barre (8 o 13 cifre).");bcStop().then(()=>bcLookup(v))}
 const BCEN=[[/milk|yogurt|yoghurt|cheese|butter|egg|cream|dairy/,"Latticini e uova"],[/meat|chicken|beef|pork|fish|tuna|sausage|ham|salami|seafood|poultry/,"Carne e pesce"],[/legume|bean|lentil|chickpea|pea/,"Legumi"],[/fruit|vegetable|salad|tomato|potato/,"Frutta e verdura"],[/pasta|rice|bread|cereal|flour|noodle|couscous/,"Cereali e derivati"],[/sauce|oil|vinegar|spice|salt|condiment|seasoning/,"Condimenti e oli"],[/chocolate|sweet|candy|biscuit|cookie|cake|snack|dessert|jam/,"Dolci e snack"],[/beverage|water|juice|beer|wine|soda|coffee|tea/,"Bevande"]];
@@ -278,9 +281,9 @@ async function bcOff(code){const ac=new AbortController(),tm=setTimeout(()=>ac.a
 async function bcLookup(code){S.bcCur=code;const loc=(L("bc")||{})[code];toast("🔎 Cerco il prodotto…");let r=loc||null,src=loc?"tuo elenco":"Open Food Facts";
  if(!r){try{r=await bcOff(code)}catch(e){r=null}}
  S.tab="add";render();
- if(!r){toast("Prodotto non trovato nel database: inserisci i dati a mano. La prossima volta lo riconosco io.");const x=$("n");if(x)x.focus();return}
+ if(!r){S.bcB={ok:false,code};bcBanner();toast("Prodotto non trovato nel database: inserisci i dati a mano.");const x=$("n");if(x)x.focus();return}
  bcFill(r,src)}
-function bcFill(r,src){const T=S.addT={};$("n").value=r.n;$("c").value=r.c;$("u").value=r.u;$("q").value=r.q;T.c=T.u=T.q=1;qChips();
+function bcFill(r,src){S.bcB={ok:true,n:r.n};bcBanner();const T=S.addT={};$("n").value=r.n;$("c").value=r.c;$("u").value=r.u;$("q").value=r.q;T.c=T.u=T.q=1;qChips();
  const df=addDef(r.n,r.c);$("e").value=addDays(df.d);$("eh").textContent="Scadenza suggerita: scegli quella stampata sulla confezione.";expMark();
  toast("✅ "+esc(r.n)+" ("+src+"). Scegli la scadenza e tocca Aggiungi.");const e=$("ec");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}
 const CEM={"":"✨",Antipasto:"🥖",Primo:"🍝",Secondo:"🥩",Contorno:"🥗",Dolce:"🍰",Altro:"🍽️"};

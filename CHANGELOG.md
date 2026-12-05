@@ -3,6 +3,14 @@
 Tutte le modifiche importanti a **Dispensa Smart** sono annotate qui.
 Il formato segue [Keep a Changelog](https://keepachangelog.com/it/1.1.0/) e il numero di versione, mostrato in basso nelle Impostazioni (⚙️), segue il [versionamento semantico](https://semver.org/lang/it/).
 
+## [2.15.2] – 2026-12-05
+
+### Aggiunto
+- Dopo una scansione compare un riquadro verde con «↩ Annulla» (svuota il modulo) e «📷 Scansiona di nuovo». Il tasto «indietro» del telefono ora chiude la fotocamera.
+
+### Migliorato
+- Il lettore ora guarda tutta l'immagine (non solo un riquadro) e controlla più fotogrammi al secondo, così riconosce più codici a barre. Una cornice verde ti aiuta a centrare il codice.
+
 ## [2.15.1] – 2026-12-05
 
 ### Corretto
