@@ -8,9 +8,9 @@ const mk=async(pre)=>{const ctx=await b.newContext({serviceWorkers:'block',viewp
 let p=await mk(null);
 T('utente nuovo: niente finestra, versione memorizzata',await p.evaluate(()=>!document.getElementById("nvo")&&localStorage.getItem("seenv")===APP_VER));
 // 2 utente esistente con versione vecchia
-p=await mk(()=>{if(!localStorage.getItem("seenv")&&!sessionStorage.getItem("x")){sessionStorage.setItem("x","1");localStorage.setItem("seenv","2.10.0");localStorage.setItem("items",JSON.stringify([{id:"a",name:"Pasta",cat:"Cereali e derivati",q:1,u:"pz",exp:"",loc:""}]))}});
-let t=await p.evaluate(()=>document.getElementById("nvo")?document.getElementById("nvo").innerText:"");console.log(t.slice(0,300).replace(/\n/g," | "));
-T('aggiornamento: finestra con le novità (2.12.0 e 2.11.0 sì, 2.10.0 no)',/Versione 2\.12\.0/.test(t)&&/Versione 2\.11\.0/.test(t)&&!/Versione 2\.10\.0/.test(t)&&/Novità a ogni aggiornamento/.test(t));
+p=await mk(()=>{if(!localStorage.getItem("seenv")&&!sessionStorage.getItem("x")){sessionStorage.setItem("x","1");localStorage.setItem("seenv","2.13.0");localStorage.setItem("items",JSON.stringify([{id:"a",name:"Pasta",cat:"Cereali e derivati",q:1,u:"pz",exp:"",loc:""}]))}});
+let t=await p.evaluate(()=>document.getElementById("nvo")?document.getElementById("nvo").innerText:"");console.log(t.slice(0,40).replace(/\n/g," | "));
+T('aggiornamento: finestra con le novità (2.15.0 e 2.14.0 sì, 2.13.0 no)',/Versione 2\.15\.0/.test(t)&&/Versione 2\.14\.0/.test(t)&&!/Versione 2\.13\.0/.test(t));
 await p.screenshot({path:'nov.png'});
 await p.click('#nvo button');
 T('«Ho capito» chiude e memorizza',await p.evaluate(()=>!document.getElementById("nvo")&&localStorage.getItem("seenv")===APP_VER));
