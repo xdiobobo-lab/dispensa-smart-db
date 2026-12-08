@@ -1,1 +1,42 @@
-Richieste dall'app: 0
+Richieste dall'app: 2
+Aggiornamento richiesto: Conad Napoli
+Aggiornamento richiesto: Despar Napoli
+== Conad https://www.doveconviene.it/napoli/volantino/conad
+  consenso cliccato /accetta/i
+  volantini trovati: 5 1758240,1751714,1731847,1762017,1753045
+  volantino 1758240 giri: 20 immagini: 48
+  pubblicazione 987221 pagine: 36 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/987221/1/page_1_level_4_495573174.webp 106578B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/987221/2/page_2_level_4_1905641919.webp 90072B
+  volantino 1751714 giri: 7 immagini: 15
+  pubblicazione 981631 pagine: 3 (altre pubblicazioni viste: 0) numeri: 1,2,3
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/981631/1/page_1_level_4_217658307.webp 54294B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/981631/2/page_2_level_4_254142210.webp 55764B
+  volantino 1731847 giri: 12 immagini: 32
+  pubblicazione 970878 pagine: 20 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/970878/1/page_1_level_4_1843381085.webp 108636B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/970878/2/page_2_level_4_1297478583.webp 155708B
+  volantino 1762017 giri: 6 immagini: 20
+  pubblicazione 990794 pagine: 8 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/990794/1/page_1_level_4_1254769470.webp 102488B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/990794/2/page_2_level_4_150205080.webp 109118B
+== Despar https://www.doveconviene.it/napoli/volantino/despar
+  volantini trovati: 50 1769618,1762795,1769623,1770922,1758240,1751714,1731847,1731841,1758222,1731851,1758218,1731845,1731775,1731769,1750547,1750553,1768529,1762017,1753045,1768460,1762025,1753018,1768525,1761985,1753029,1768535,1762022,1758205,1768534,1768273,1768104,1768103,1768102,1746037,1770427,1766854,1730481,1773340,1709251,1486566,1773247,1758098,1666356,1734393,1734392,1471487,1719332,1648599,1624075,1741883
+  volantino 1769618 giri: 22 immagini: 45
+  pubblicazione 997407 pagine: 30 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/997407/1/page_1_level_4_199947282.webp 83580B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/997407/2/page_2_level_4_872731871.webp 67062B
+  volantino 1762795 giri: 11 immagini: 30
+  pubblicazione 991390 pagine: 15 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/991390/1/page_1_level_4_648410886.webp 55834B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/991390/2/page_2_level_4_1375532594.webp 73104B
+  volantino 1769623 giri: 17 immagini: 43
+  pagine mancanti: 1 - le riapro
+  pubblicazione 997409 pagine: 30 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/997409/1/page_1_level_4_2093998464.webp 81580B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/997409/2/page_2_level_4_1175276723.webp 67062B
+  volantino 1770922 giri: 14 immagini: 35
+  pubblicazione 998253 pagine: 21 (altre pubblicazioni viste: 0) numeri: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/998253/1/page_1_level_4_1133605512.webp 117214B
+    img https://it-it-media-publications.shopfully.cloud/publications/page_assets/998253/2/page_2_level_4_460305691.webp 98368B
+Richieste eliminate dalla coda: 2
