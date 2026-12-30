@@ -1,5 +1,1 @@
-Richieste dall'app: 1
-== Eurospin , Despar , Conad https://www.doveconviene.it/salerno/volantino/eurospin-despar-conad
-  volantini trovati: 0 
-  nessun volantino salvato per Eurospin , Despar , Conad - non cambia nulla
-Richieste eliminate dalla coda: 1
+Richieste dall'app: 0
